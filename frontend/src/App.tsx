@@ -1,4 +1,5 @@
 import './App.css'
+import DescriptiveQuestion from './components/DescriptiveQuestion'
 import Header from './components/Header'
 import MCQQuestion from './components/MCQQuestion'
 import QuizSettings from './components/QuizSettings'
@@ -11,6 +12,7 @@ function App() {
       <QuizSettings />
       <MCQQuestion />
       <TrueFalseQuestion />
+      <DescriptiveQuestion />
     </div>
   )
 }
