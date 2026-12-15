@@ -1,10 +1,10 @@
 import './App.css'
+import Header from './components/Header'
 
 function App() {
   return (
     <div className="app">
-      <h1>AI Quiz Generator</h1>
-      <p>Generate personalized quizzes with AI.</p>
+      <Header />
     </div>
   )
 }
