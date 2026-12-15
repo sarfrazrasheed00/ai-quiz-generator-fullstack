@@ -1,9 +1,15 @@
-function TrueFalseQuestion() {
+import type { Question } from '../types/quiz'
+
+type TrueFalseQuestionProps = {
+  question: Question
+}
+
+function TrueFalseQuestion({ question }: TrueFalseQuestionProps) {
   return (
     <section className="quiz-question">
 
       <div className="question-header">
-        <span>Question 2 of 5</span>
+        <span>Question 2 of 3</span>
         <span className="question-type">True / False</span>
       </div>
 
@@ -14,19 +20,20 @@ function TrueFalseQuestion() {
         ></div>
       </div>
 
-      <h2>Python is a dynamically typed programming language.</h2>
+      <h2>{question.question}</h2>
 
       <div className="question-options">
 
-        <label className="question-option">
-          <input type="radio" name="trueFalseAnswer" value="true" />
-          True
-        </label>
-
-        <label className="question-option">
-          <input type="radio" name="trueFalseAnswer" value="false" />
-          False
-        </label>
+        {question.options?.map((option, index) => (
+          <label key={index} className="question-option">
+            <input
+              type="radio"
+              name={`answer-${question.id}`}
+              value={option}
+            />
+            {option}
+          </label>
+        ))}
 
       </div>
 

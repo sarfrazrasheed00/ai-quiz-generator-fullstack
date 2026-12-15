@@ -1,9 +1,15 @@
-function MCQQuestion() {
+import type { Question } from "../types/quiz"
+
+type MCQQuestionProps = {
+  question: Question
+}
+
+function MCQQuestion({ question }: MCQQuestionProps) {
   return (
     <section className="quiz-question">
 
       <div className="question-header">
-        <span>Question 1 of 5</span>
+        <span>Question 1 of 3</span>
         <span className="question-type">MCQ</span>
       </div>
 
@@ -11,29 +17,20 @@ function MCQQuestion() {
         <div className="progress-fill"></div>
       </div>
 
-      <h2>Which keyword is used to define a function in Python?</h2>
+      <h2>{question.question}</h2>
 
       <div className="question-options">
 
-        <label className="question-option">
-          <input type="radio" name="answer" value="function" />
-          A. function
-        </label>
-
-        <label className="question-option">
-          <input type="radio" name="answer" value="def" />
-          B. def
-        </label>
-
-        <label className="question-option">
-          <input type="radio" name="answer" value="func" />
-          C. func
-        </label>
-
-        <label className="question-option">
-          <input type="radio" name="answer" value="define" />
-          D. define
-        </label>
+        {question.options?.map((option, index) => (
+          <label key={index} className="question-option">
+            <input
+              type="radio"
+              name={`answer-${question.id}`}
+              value={option}
+            />
+            {String.fromCharCode(65 + index)}. {option}
+          </label>
+        ))}
 
       </div>
 

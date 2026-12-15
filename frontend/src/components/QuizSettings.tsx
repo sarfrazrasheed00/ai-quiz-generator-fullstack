@@ -1,12 +1,8 @@
+import type { QuizConfig } from '../types/quiz'
+
 type QuizSettingsProps = {
   onGenerate: () => void
-  quizConfig: {
-    topic: string
-    difficulty: string
-    questionType: string
-    totalQuestions: number
-    instructions: string
-  }
+  quizConfig: QuizConfig
   setQuizConfig: React.Dispatch<
     React.SetStateAction<QuizSettingsProps['quizConfig']>
   >

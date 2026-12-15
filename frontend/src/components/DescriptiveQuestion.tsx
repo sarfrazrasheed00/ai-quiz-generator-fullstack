@@ -1,9 +1,15 @@
-function DescriptiveQuestion() {
+import type { Question } from '../types/quiz'
+
+type DescriptiveQuestionProps = {
+  question: Question
+}
+
+function DescriptiveQuestion({ question }: DescriptiveQuestionProps) {
   return (
     <section className="quiz-question">
 
       <div className="question-header">
-        <span>Question 3 of 5</span>
+        <span>Question 3 of 3</span>
         <span className="question-type">Descriptive</span>
       </div>
 
@@ -14,15 +20,15 @@ function DescriptiveQuestion() {
         ></div>
       </div>
 
-      <h2>
-        Explain the difference between a list and a tuple in Python.
-      </h2>
+      <h2>{question.question}</h2>
 
       <div className="form-group">
-        <label htmlFor="descriptiveAnswer">Your Answer</label>
+        <label htmlFor={`answer-${question.id}`}>
+          Your Answer
+        </label>
 
         <textarea
-          id="descriptiveAnswer"
+          id={`answer-${question.id}`}
           rows={6}
           placeholder="Write your answer here..."
         />

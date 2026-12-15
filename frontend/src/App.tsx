@@ -1,3 +1,6 @@
+import type { QuizConfig } from './types/quiz'
+import { sampleQuestions } from './data/sampleQuestions'
+
 import { useState } from 'react'
 import Header from './components/Header'
 import QuizSettings from './components/QuizSettings'
@@ -11,14 +14,6 @@ import './App.css'
 
 type Screen = 'settings' | 'quiz' | 'results'
 
-type QuizConfig = {
-  topic: string
-  difficulty: string
-  questionType: string
-  totalQuestions: number
-  instructions: string
-}
-
 function App() {
   const [screen, setScreen] = useState<Screen>('settings')
 
@@ -30,8 +25,13 @@ function App() {
     instructions: ''
   })
 
+  const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
+
+  const currentQuestion = sampleQuestions[currentQuestionIndex]
+
   function handleGenerateQuiz() {
     console.log(quizConfig)
+    setCurrentQuestionIndex(1)
     setScreen('quiz')
   }
 
@@ -57,9 +57,18 @@ function App() {
 
       {screen === 'quiz' && (
         <>
-          <MCQQuestion />
-          <TrueFalseQuestion />
-          <DescriptiveQuestion />
+          {currentQuestion.type === 'mcq' && (
+            <MCQQuestion question={currentQuestion} />
+          )}
+
+          {currentQuestion.type === 'true_false' && (
+            <TrueFalseQuestion question={currentQuestion} />
+          )}
+
+          {currentQuestion.type === 'descriptive' && (
+            <DescriptiveQuestion question={currentQuestion} />
+          )}
+
           <QuizNavigation onSubmit={handleSubmitQuiz} />
         </>
       )}
