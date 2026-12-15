@@ -1,4 +1,8 @@
-function QuizResults() {
+type QuizResultsProps = {
+  onRestart: () => void
+}
+
+function QuizResults({ onRestart }: QuizResultsProps) {
   return (
     <section className="quiz-results">
 
@@ -39,7 +43,11 @@ function QuizResults() {
         </p>
       </div>
 
-      <button type="button" className="generate-btn">
+      <button
+        type="button"
+        className="generate-btn"
+        onClick={onRestart}
+      >
         Generate Another Quiz
       </button>
 

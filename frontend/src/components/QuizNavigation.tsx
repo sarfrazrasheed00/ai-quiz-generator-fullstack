@@ -1,4 +1,8 @@
-function QuizNavigation() {
+type QuizNavigationProps = {
+  onSubmit: () => void
+}
+
+function QuizNavigation({ onSubmit }: QuizNavigationProps) {
   return (
     <div className="quiz-navigation">
 
@@ -11,7 +15,11 @@ function QuizNavigation() {
           Next
         </button>
 
-        <button type="button" className="submit-btn">
+        <button
+          type="button"
+          className="submit-btn"
+          onClick={onSubmit}
+        >
           Submit Quiz
         </button>
       </div>

@@ -1,4 +1,8 @@
-function QuizSettings() {
+type QuizSettingsProps = {
+  onGenerate: () => void
+}
+
+function QuizSettings({ onGenerate }: QuizSettingsProps) {
   return (
     <section className="quiz-settings">
       <h2>Quiz Settings</h2>
@@ -59,7 +63,11 @@ function QuizSettings() {
           />
         </div>
 
-        <button type="button" className="generate-btn">
+        <button
+          type="button"
+          className="generate-btn"
+          onClick={onGenerate}
+        >
           Generate Quiz
         </button>
 
