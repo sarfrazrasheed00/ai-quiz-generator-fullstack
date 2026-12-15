@@ -1,4 +1,4 @@
-import type { QuizConfig } from './types/quiz'
+import type { QuizConfig, QuizResult } from './types/quiz'
 import { sampleQuestions } from './data/sampleQuestions'
 
 import { useState } from 'react'
@@ -31,15 +31,20 @@ function App() {
 
   const [answers, setAnswers] = useState<Record<number, string>>({})
 
+  const [quizResult, setQuizResult] = useState<QuizResult | null>(null)
+
   function handleGenerateQuiz() {
     console.log(quizConfig)
+    setQuizResult(null)
     setAnswers({})
     setCurrentQuestionIndex(0)
     setScreen('quiz')
   }
 
   function handleSubmitQuiz() {
-    console.log(answers)
+    const result = calculateScore()
+
+    setQuizResult(result)
     setScreen('results')
   }
 
@@ -65,6 +70,48 @@ function App() {
       [questionId]: answer
     }))
   }
+
+  function calculateScore(): QuizResult {
+    let correctAnswers = 0
+    let incorrectAnswers = 0
+    let unansweredQuestions = 0
+    let earnedMarks = 0
+    let totalMarks = 0
+
+    const objectiveQuestions = sampleQuestions.filter(
+      (question) => question.type !== 'descriptive'
+    )
+
+    objectiveQuestions.forEach((question) => {
+      totalMarks += question.marks
+
+      const userAnswer = answers[question.id]
+
+      if (!userAnswer) {
+        unansweredQuestions++
+      } else if (userAnswer === question.correctAnswer) {
+        correctAnswers++
+        earnedMarks += question.marks
+      } else {
+        incorrectAnswers++
+      }
+    })
+
+    const percentage =
+      totalMarks > 0 ? (earnedMarks / totalMarks) * 100 : 0
+
+    return {
+      totalQuestions: objectiveQuestions.length,
+      correctAnswers,
+      incorrectAnswers,
+      unansweredQuestions,
+      earnedMarks,
+      totalMarks,
+      percentage
+    }
+  }
+
+  console.log(quizResult)
 
   return (
     <div className="app">
@@ -120,10 +167,16 @@ function App() {
       </>
     )}
 
-      {screen === 'results' && (
+      {screen === 'results' && quizResult !== null && (
         <>
-          <QuizResults onRestart={handleRestartQuiz} />
-          <AnswerReview />
+          <QuizResults
+            result={quizResult}
+            onRestart={handleRestartQuiz}
+          />
+          <AnswerReview
+            questions={sampleQuestions}
+            answers={answers}
+          />
         </>
       )}
     </div>

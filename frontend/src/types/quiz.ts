@@ -25,3 +25,13 @@ export type QuestionProps = {
   selectedAnswer: string
   onAnswerChange: (questionId: number, answer: string) => void
 }
+
+export type QuizResult = {
+  totalQuestions: number
+  correctAnswers: number
+  incorrectAnswers: number
+  unansweredQuestions: number
+  earnedMarks: number
+  totalMarks: number
+  percentage: number
+}

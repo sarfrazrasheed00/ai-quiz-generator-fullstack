@@ -553,3 +553,12 @@ button, input, select, textarea {
   border-radius: 10px;
   transition: width 0.3s ease;
 }
+
+.status-unanswered {
+  background: #f1f5f9;
+  color: #64748b;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
