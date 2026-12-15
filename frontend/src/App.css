@@ -250,3 +250,67 @@ button, input, select, textarea {
   color: #64748b;
   line-height: 1.6;
 }
+
+/* Quiz Navigation */
+.quiz-navigation {
+  max-width: 750px;
+  margin: 24px auto 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.navigation-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.quiz-navigation button {
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.previous-btn {
+  background: #ffffff;
+  color: #475569;
+  border: 1px solid #cbd5e1;
+}
+
+.previous-btn:hover {
+  background: #f1f5f9;
+}
+
+.next-btn {
+  background: #4f46e5;
+  color: #ffffff;
+  border: none;
+}
+
+.next-btn:hover {
+  background: #4338ca;
+}
+
+.submit-btn {
+  background: #16a34a;
+  color: #ffffff;
+  border: none;
+}
+
+.submit-btn:hover {
+  background: #15803d;
+}
+
+@media (max-width: 600px) {
+  .quiz-navigation button {
+    padding: 10px 14px;
+  }
+
+  .navigation-actions {
+    gap: 8px;
+  }
+}

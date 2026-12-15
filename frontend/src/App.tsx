@@ -2,6 +2,7 @@ import './App.css'
 import DescriptiveQuestion from './components/DescriptiveQuestion'
 import Header from './components/Header'
 import MCQQuestion from './components/MCQQuestion'
+import QuizNavigation from './components/QuizNavigation'
 import QuizSettings from './components/QuizSettings'
 import TrueFalseQuestion from './components/TrueFalseQuestion'
 
@@ -13,6 +14,7 @@ function App() {
       <MCQQuestion />
       <TrueFalseQuestion />
       <DescriptiveQuestion />
+      <QuizNavigation />
     </div>
   )
 }
