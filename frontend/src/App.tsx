@@ -11,10 +11,27 @@ import './App.css'
 
 type Screen = 'settings' | 'quiz' | 'results'
 
+type QuizConfig = {
+  topic: string
+  difficulty: string
+  questionType: string
+  totalQuestions: number
+  instructions: string
+}
+
 function App() {
   const [screen, setScreen] = useState<Screen>('settings')
 
+  const [quizConfig, setQuizConfig] = useState<QuizConfig>({
+    topic: '',
+    difficulty: 'beginner',
+    questionType: 'mcq',
+    totalQuestions: 5,
+    instructions: ''
+  })
+
   function handleGenerateQuiz() {
+    console.log(quizConfig)
     setScreen('quiz')
   }
 
@@ -31,7 +48,11 @@ function App() {
       <Header />
 
       {screen === 'settings' && (
-        <QuizSettings onGenerate={handleGenerateQuiz} />
+        <QuizSettings
+          onGenerate={handleGenerateQuiz}
+          quizConfig={quizConfig}
+          setQuizConfig={setQuizConfig}
+        />
       )}
 
       {screen === 'quiz' && (

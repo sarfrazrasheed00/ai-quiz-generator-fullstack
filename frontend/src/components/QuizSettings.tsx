@@ -1,21 +1,63 @@
 type QuizSettingsProps = {
   onGenerate: () => void
+  quizConfig: {
+    topic: string
+    difficulty: string
+    questionType: string
+    totalQuestions: number
+    instructions: string
+  }
+  setQuizConfig: React.Dispatch<
+    React.SetStateAction<QuizSettingsProps['quizConfig']>
+  >
 }
 
-function QuizSettings({ onGenerate }: QuizSettingsProps) {
+function QuizSettings({
+  onGenerate,
+  quizConfig,
+  setQuizConfig
+}: QuizSettingsProps) {
+
+  function handleChange(
+  e: React.ChangeEvent<
+    HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
+  >
+  ) {
+    const { name, value } = e.target
+
+    setQuizConfig((prev) => ({
+      ...prev,
+      [name]: name === 'totalQuestions' ? Number(value) : value
+    }))
+  }
+
+  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+
+    if (!quizConfig.topic.trim()) {
+      alert('Please enter a topic or course name.')
+      return
+    }
+
+    onGenerate()
+  }
   return (
     <section className="quiz-settings">
       <h2>Quiz Settings</h2>
       <p>Customize your quiz according to your learning goals.</p>
 
-      <form className="quiz-form">
+      <form className="quiz-form" onSubmit={handleSubmit}>
 
         <div className="form-group">
           <label htmlFor="topic">Topic / Course Name</label>
           <input
             id="topic"
+            name="topic"
             type="text"
             placeholder="e.g. Python, Machine Learning, History"
+            value={quizConfig.topic}
+            onChange={handleChange}
+            required
           />
         </div>
 
@@ -23,7 +65,12 @@ function QuizSettings({ onGenerate }: QuizSettingsProps) {
 
           <div className="form-group">
             <label htmlFor="difficulty">Difficulty Level</label>
-            <select id="difficulty">
+            <select
+                id="difficulty"
+                name="difficulty"
+                value={quizConfig.difficulty}
+                onChange={handleChange}
+              >
               <option value="beginner">Beginner</option>
               <option value="intermediate">Intermediate</option>
               <option value="advanced">Advanced</option>
@@ -32,7 +79,12 @@ function QuizSettings({ onGenerate }: QuizSettingsProps) {
 
           <div className="form-group">
             <label htmlFor="questionType">Question Type</label>
-            <select id="questionType">
+            <select
+                id="questionType"
+                name="questionType"
+                value={quizConfig.questionType}
+                onChange={handleChange}
+              >
               <option value="mcq">Multiple Choice (MCQs)</option>
               <option value="true_false">True / False</option>
               <option value="descriptive">Descriptive</option>
@@ -44,7 +96,12 @@ function QuizSettings({ onGenerate }: QuizSettingsProps) {
 
         <div className="form-group">
           <label htmlFor="totalQuestions">Total Questions</label>
-          <select id="totalQuestions">
+          <select
+              id="totalQuestions"
+              name="totalQuestions"
+              value={quizConfig.totalQuestions}
+              onChange={handleChange}
+            >
             <option value="5">5 Questions</option>
             <option value="10">10 Questions</option>
             <option value="15">15 Questions</option>
@@ -58,16 +115,15 @@ function QuizSettings({ onGenerate }: QuizSettingsProps) {
           </label>
           <textarea
             id="instructions"
+            name="instructions"
             rows={4}
             placeholder="Any specific requirements for your quiz..."
+            value={quizConfig.instructions}
+            onChange={handleChange}
           />
         </div>
 
-        <button
-          type="button"
-          className="generate-btn"
-          onClick={onGenerate}
-        >
+        <button type="submit" className="generate-btn">
           Generate Quiz
         </button>
 
