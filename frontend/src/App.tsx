@@ -1,5 +1,6 @@
 import './App.css'
 import Header from './components/Header'
+import MCQQuestion from './components/MCQQuestion'
 import QuizSettings from './components/QuizSettings'
 
 function App() {
@@ -7,6 +8,7 @@ function App() {
     <div className="app">
       <Header />
       <QuizSettings />
+      <MCQQuestion />
     </div>
   )
 }
