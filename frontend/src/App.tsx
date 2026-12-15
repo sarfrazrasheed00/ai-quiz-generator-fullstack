@@ -1,4 +1,5 @@
 import './App.css'
+import AnswerReview from './components/AnswerReview'
 import DescriptiveQuestion from './components/DescriptiveQuestion'
 import Header from './components/Header'
 import MCQQuestion from './components/MCQQuestion'
@@ -17,6 +18,7 @@ function App() {
       <DescriptiveQuestion />
       <QuizNavigation />
       <QuizResults />
+      <AnswerReview />
     </div>
   )
 }
