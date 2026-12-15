@@ -29,18 +29,41 @@ function App() {
 
   const currentQuestion = sampleQuestions[currentQuestionIndex]
 
+  const [answers, setAnswers] = useState<Record<number, string>>({})
+
   function handleGenerateQuiz() {
     console.log(quizConfig)
-    setCurrentQuestionIndex(1)
+    setAnswers({})
+    setCurrentQuestionIndex(0)
     setScreen('quiz')
   }
 
   function handleSubmitQuiz() {
+    console.log(answers)
     setScreen('results')
   }
 
   function handleRestartQuiz() {
     setScreen('settings')
+  }
+
+  function handleNextQuestion() {
+    if (currentQuestionIndex < sampleQuestions.length - 1) {
+      setCurrentQuestionIndex((prev) => prev + 1)
+    }
+  }
+
+  function handlePreviousQuestion() {
+    if (currentQuestionIndex > 0) {
+      setCurrentQuestionIndex((prev) => prev - 1)
+    }
+  }
+
+  function handleAnswerChange(questionId: number, answer: string) {
+    setAnswers((prev) => ({
+      ...prev,
+      [questionId]: answer
+    }))
   }
 
   return (
@@ -56,22 +79,46 @@ function App() {
       )}
 
       {screen === 'quiz' && (
-        <>
-          {currentQuestion.type === 'mcq' && (
-            <MCQQuestion question={currentQuestion} />
-          )}
+      <>
+        {currentQuestion.type === 'mcq' && (
+          <MCQQuestion
+            question={currentQuestion}
+            currentQuestionIndex={currentQuestionIndex}
+            totalQuestions={sampleQuestions.length}
+            selectedAnswer={answers[currentQuestion.id] ?? ''}
+            onAnswerChange={handleAnswerChange}
+          />
+        )}
 
-          {currentQuestion.type === 'true_false' && (
-            <TrueFalseQuestion question={currentQuestion} />
-          )}
+        {currentQuestion.type === 'true_false' && (
+          <TrueFalseQuestion
+            question={currentQuestion}
+            currentQuestionIndex={currentQuestionIndex}
+            totalQuestions={sampleQuestions.length}
+            selectedAnswer={answers[currentQuestion.id] ?? ''}
+            onAnswerChange={handleAnswerChange}
+          />
+        )}
 
-          {currentQuestion.type === 'descriptive' && (
-            <DescriptiveQuestion question={currentQuestion} />
-          )}
+        {currentQuestion.type === 'descriptive' && (
+          <DescriptiveQuestion
+            question={currentQuestion}
+            currentQuestionIndex={currentQuestionIndex}
+            totalQuestions={sampleQuestions.length}
+            selectedAnswer={answers[currentQuestion.id] ?? ''}
+            onAnswerChange={handleAnswerChange}
+          />
+        )}
 
-          <QuizNavigation onSubmit={handleSubmitQuiz} />
-        </>
-      )}
+        <QuizNavigation
+          onNext={handleNextQuestion}
+          onPrevious={handlePreviousQuestion}
+          onSubmit={handleSubmitQuiz}
+          currentQuestionIndex={currentQuestionIndex}
+          totalQuestions={sampleQuestions.length}
+        />
+      </>
+    )}
 
       {screen === 'results' && (
         <>

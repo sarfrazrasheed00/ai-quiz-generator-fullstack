@@ -1,23 +1,18 @@
-import type { Question } from '../types/quiz'
+import type { QuestionProps } from '../types/quiz'
 
-type DescriptiveQuestionProps = {
-  question: Question
-}
-
-function DescriptiveQuestion({ question }: DescriptiveQuestionProps) {
+function DescriptiveQuestion({ question, currentQuestionIndex, totalQuestions, selectedAnswer,
+  onAnswerChange}: QuestionProps) {
+  const progress = ((currentQuestionIndex + 1) / totalQuestions) * 100
   return (
     <section className="quiz-question">
 
       <div className="question-header">
-        <span>Question 3 of 3</span>
+        Question {currentQuestionIndex + 1} of {totalQuestions}
         <span className="question-type">Descriptive</span>
       </div>
 
       <div className="progress-track">
-        <div
-          className="progress-fill"
-          style={{ width: '60%' }}
-        ></div>
+        <div className="progress-fill" style={{ width: `${progress}%` }}></div>
       </div>
 
       <h2>{question.question}</h2>
@@ -31,6 +26,10 @@ function DescriptiveQuestion({ question }: DescriptiveQuestionProps) {
           id={`answer-${question.id}`}
           rows={6}
           placeholder="Write your answer here..."
+          value={selectedAnswer}
+          onChange={(e) =>
+            onAnswerChange(question.id, e.target.value)
+          }
         />
       </div>
 

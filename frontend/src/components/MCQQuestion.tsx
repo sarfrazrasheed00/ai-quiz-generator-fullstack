@@ -1,20 +1,18 @@
-import type { Question } from "../types/quiz"
+import type { QuestionProps } from '../types/quiz'
 
-type MCQQuestionProps = {
-  question: Question
-}
-
-function MCQQuestion({ question }: MCQQuestionProps) {
+function MCQQuestion({ question, currentQuestionIndex, totalQuestions, selectedAnswer,
+  onAnswerChange}: QuestionProps) {
+  const progress = ((currentQuestionIndex + 1) / totalQuestions) * 100
   return (
     <section className="quiz-question">
 
       <div className="question-header">
-        <span>Question 1 of 3</span>
+        Question {currentQuestionIndex + 1} of {totalQuestions}
         <span className="question-type">MCQ</span>
       </div>
 
       <div className="progress-track">
-        <div className="progress-fill"></div>
+        <div className="progress-fill" style={{ width: `${progress}%` }}></div>
       </div>
 
       <h2>{question.question}</h2>
@@ -27,6 +25,8 @@ function MCQQuestion({ question }: MCQQuestionProps) {
               type="radio"
               name={`answer-${question.id}`}
               value={option}
+              checked={selectedAnswer === option}
+              onChange={() => onAnswerChange(question.id, option)}
             />
             {String.fromCharCode(65 + index)}. {option}
           </label>

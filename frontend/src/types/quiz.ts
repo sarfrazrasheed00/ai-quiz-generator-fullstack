@@ -17,3 +17,11 @@ export type Question = {
   explanation: string
   marks: number
 }
+
+export type QuestionProps = {
+  question: Question
+  currentQuestionIndex: number
+  totalQuestions: number
+  selectedAnswer: string
+  onAnswerChange: (questionId: number, answer: string) => void
+}
