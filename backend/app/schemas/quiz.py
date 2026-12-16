@@ -9,6 +9,10 @@ class QuizRequest(BaseModel):
     totalQuestions: int = Field(ge=1, le=20)
     instructions: str = ""
 
+    mcqMarks: int = Field(default=1, ge=1, le=100)
+    trueFalseMarks: int = Field(default=1, ge=1, le=100)
+    descriptiveMarks: int = Field(default=5, ge=1, le=100)
+
 
 class Question(BaseModel):
     id: int
@@ -41,12 +45,7 @@ class Question(BaseModel):
 
         if self.type != "descriptive":
             if self.correctAnswer not in (self.options or []):
-                raise ValueError("Correct answer must match one of the options")
-
-        expected_marks = 5 if self.type == "descriptive" else 1
-
-        if self.marks != expected_marks:
-            raise ValueError("Invalid question marks")
+                raise ValueError("Correct answer must match one of the options")        
 
         return self
 

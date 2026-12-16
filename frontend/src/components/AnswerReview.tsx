@@ -23,6 +23,14 @@ function AnswerReview({ questions, answers, evaluations }: AnswerReviewProps) {
 
         const evaluation = evaluations[question.id]
 
+        const earnedMarks = !isAnswered
+          ? 0
+          : isDescriptive
+            ? evaluation?.earnedMarks ?? 0
+            : isCorrect
+              ? question.marks
+              : 0
+
         return (
           <div className="review-card" key={question.id}>
 
@@ -37,19 +45,27 @@ function AnswerReview({ questions, answers, evaluations }: AnswerReviewProps) {
                 }
               </span>
 
-              {!isAnswered ? (
-                <span className="status-unanswered">Unanswered</span>
-              ) : isDescriptive ? (
-                <span className="status-marks">
-                  {evaluation
-                    ? `${evaluation.earnedMarks} / ${question.marks} Marks`
-                    : 'Pending Evaluation'}
+              <div className="review-status-group">
+
+                {!isAnswered ? (
+                  <span className="status-unanswered">Unanswered</span>
+                ) : isDescriptive ? (
+                  <span className="status-marks">
+                    {evaluation ? 'Evaluated' : 'Pending Evaluation'}
+                  </span>
+                ) : isCorrect ? (
+                  <span className="status-correct">Correct</span>
+                ) : (
+                  <span className="status-incorrect">Incorrect</span>
+                )}
+
+                <span className="question-marks">
+                  {isDescriptive && isAnswered && !evaluation
+                    ? 'Pending'
+                    : earnedMarks} / {question.marks} Marks
                 </span>
-              ) : isCorrect ? (
-                <span className="status-correct">Correct</span>
-              ) : (
-                <span className="status-incorrect">Incorrect</span>
-              )}
+
+              </div>
             </div>
 
             <h3>{question.question}</h3>

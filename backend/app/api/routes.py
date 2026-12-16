@@ -37,6 +37,18 @@ def generate_quiz(request: QuizRequest):
 
         quiz_data = json.loads(response)
 
+        marks_mapping = {
+            "mcq": request.mcqMarks,
+            "true_false": request.trueFalseMarks,
+            "descriptive": request.descriptiveMarks
+        }
+
+        for question in quiz_data.get("questions", []):
+            question_type = question.get("type")
+
+            if question_type in marks_mapping:
+                question["marks"] = marks_mapping[question_type]
+
         quiz = QuizResponse.model_validate(quiz_data)
 
         if len(quiz.questions) != request.totalQuestions:

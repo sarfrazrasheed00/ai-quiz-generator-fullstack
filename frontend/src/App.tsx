@@ -28,7 +28,10 @@ function App() {
     difficulty: 'beginner',
     questionType: 'mcq',
     totalQuestions: 5,
-    instructions: ''
+    instructions: '',
+    mcqMarks: 1,
+    trueFalseMarks: 1,
+    descriptiveMarks: 5
   })
 
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
@@ -224,7 +227,9 @@ function App() {
 
   return (
     <div className="app">
-      <Header />
+      <Header
+        topic={screen !== 'settings' ? quizConfig.topic : undefined}
+      />
 
       {screen === 'settings' && (
         <QuizSettings

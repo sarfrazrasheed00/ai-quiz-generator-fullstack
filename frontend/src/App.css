@@ -636,3 +636,45 @@ button, input, select, textarea {
   line-height: 1.7;
   margin-bottom: 6px;
 }
+
+/* Marks Configuration */
+.marks-configuration {
+  padding: 20px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+}
+
+.marks-configuration h3 {
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.marks-configuration > p {
+  font-size: 13px;
+  color: #64748b;
+  margin-bottom: 18px;
+}
+
+.marks-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 16px;
+}
+
+/* Individual Question Marks */
+.review-status-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.question-marks {
+  background: #eef2ff;
+  color: #4f46e5;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}

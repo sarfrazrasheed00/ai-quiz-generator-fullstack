@@ -22,14 +22,23 @@ function QuizSettings({
   e: React.ChangeEvent<
     HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement
   >
-  ) {
-    const { name, value } = e.target
+) {
+  const { name, value } = e.target
 
-    setQuizConfig((prev) => ({
-      ...prev,
-      [name]: name === 'totalQuestions' ? Number(value) : value
-    }))
-  }
+  const numericFields = [
+    'totalQuestions',
+    'mcqMarks',
+    'trueFalseMarks',
+    'descriptiveMarks'
+  ]
+
+  setQuizConfig((prev) => ({
+    ...prev,
+    [name]: numericFields.includes(name)
+      ? Number(value)
+      : value
+  }))
+}
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -110,6 +119,71 @@ function QuizSettings({
             <option value="20">20 Questions</option>
           </select>
         </div>
+
+        <div className="marks-configuration">
+
+  <h3>Marks Configuration</h3>
+  <p>Set the marks for each question type.</p>
+
+  <div className="marks-fields">
+
+    {(quizConfig.questionType === 'mcq' ||
+      quizConfig.questionType === 'mixed') && (
+      <div className="form-group">
+        <label htmlFor="mcqMarks">MCQ Marks</label>
+
+        <input
+          id="mcqMarks"
+          name="mcqMarks"
+          type="number"
+          min={1}
+          max={100}
+          value={quizConfig.mcqMarks}
+          onChange={handleChange}
+          required
+        />
+      </div>
+    )}
+
+    {(quizConfig.questionType === 'true_false' ||
+      quizConfig.questionType === 'mixed') && (
+      <div className="form-group">
+        <label htmlFor="trueFalseMarks">True / False Marks</label>
+
+        <input
+          id="trueFalseMarks"
+          name="trueFalseMarks"
+          type="number"
+          min={1}
+          max={100}
+          value={quizConfig.trueFalseMarks}
+          onChange={handleChange}
+          required
+        />
+      </div>
+    )}
+
+    {(quizConfig.questionType === 'descriptive' ||
+      quizConfig.questionType === 'mixed') && (
+      <div className="form-group">
+        <label htmlFor="descriptiveMarks">Descriptive Marks</label>
+
+        <input
+          id="descriptiveMarks"
+          name="descriptiveMarks"
+          type="number"
+          min={1}
+          max={100}
+          value={quizConfig.descriptiveMarks}
+          onChange={handleChange}
+          required
+        />
+      </div>
+    )}
+
+  </div>
+
+</div>
 
         <div className="form-group">
           <label htmlFor="instructions">

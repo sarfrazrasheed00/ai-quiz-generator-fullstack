@@ -4,6 +4,9 @@ export type QuizConfig = {
   questionType: string
   totalQuestions: number
   instructions: string
+  mcqMarks: number
+  trueFalseMarks: number
+  descriptiveMarks: number
 }
 
 export type QuestionType = 'mcq' | 'true_false' | 'descriptive'

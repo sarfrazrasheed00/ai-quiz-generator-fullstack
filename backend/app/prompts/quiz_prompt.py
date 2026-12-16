@@ -23,8 +23,10 @@ Rules:
 - Descriptive questions must include a reference answer.
 - For mixed quizzes, distribute questions across all three types
   as evenly as possible.
-- Each objective question carries 1 mark.
-- Each descriptive question carries 5 marks.
+  - Each MCQ question carries {request.mcqMarks} marks.
+- Each True/False question carries {request.trueFalseMarks} marks.
+- Each descriptive question carries {request.descriptiveMarks} marks.
+- Strictly follow the configured marks for each question type.
 - Include an explanation for every question.
 - The type field must be exactly one of: "mcq", "true_false", "descriptive".
 - Never use "true/false", "true-false", "MCQ" or other variations.
@@ -42,7 +44,7 @@ Return only a valid JSON object with the following structure:
             "options": ["Option A", "Option B", "Option C", "Option D"],
             "correctAnswer": "Option B",
             "explanation": "Answer explanation",
-            "marks": 1
+            "marks": {request.mcqMarks}
         }}
     ]
 }}
