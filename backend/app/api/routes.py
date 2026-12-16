@@ -59,7 +59,10 @@ def generate_quiz(request: QuizRequest):
             detail="Unable to connect to the AI service."
         )
 
-    except APIStatusError:
+    except APIStatusError as e:
+        print("Groq Status Code:", e.status_code)
+        print("Groq Error:", e.body)
+
         raise HTTPException(
             status_code=502,
             detail="AI service returned an error."

@@ -26,6 +26,9 @@ def generate_json_response(prompt: str) -> str:
                 "content": prompt
             }
         ],
+        reasoning_effort="low",
+        max_completion_tokens=6000,
+        temperature=0.3,
         response_format={"type": "json_object"}
     )
 
