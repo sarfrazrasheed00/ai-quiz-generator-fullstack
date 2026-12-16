@@ -6,12 +6,16 @@ type QuizSettingsProps = {
   setQuizConfig: React.Dispatch<
     React.SetStateAction<QuizSettingsProps['quizConfig']>
   >
+  isLoading: boolean
+  error: string
 }
 
 function QuizSettings({
   onGenerate,
   quizConfig,
-  setQuizConfig
+  setQuizConfig,
+  isLoading,
+  error
 }: QuizSettingsProps) {
 
   function handleChange(
@@ -29,6 +33,8 @@ function QuizSettings({
 
   function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
+
+    if (isLoading) return
 
     if (!quizConfig.topic.trim()) {
       alert('Please enter a topic or course name.')
@@ -119,8 +125,21 @@ function QuizSettings({
           />
         </div>
 
-        <button type="submit" className="generate-btn">
-          Generate Quiz
+        {error && (
+          <div className="error-message" role="alert">
+            <strong>Unable to generate quiz</strong>
+            <p>{error}</p>
+          </div>
+        )}
+
+        <button
+          type="submit"
+          className="generate-btn"
+          disabled={isLoading}
+        >
+          {isLoading && <span className="loading-spinner"></span>}
+
+          {isLoading ? 'Generating Quiz...' : 'Generate Quiz'}
         </button>
 
       </form>

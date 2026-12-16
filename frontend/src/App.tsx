@@ -1,5 +1,5 @@
-import type { QuizConfig, QuizResult } from './types/quiz'
-import { sampleQuestions } from './data/sampleQuestions'
+import type { QuizConfig, QuizResult, Question } from './types/quiz'
+import { generateQuiz } from './services/api'
 
 import { useState } from 'react'
 import Header from './components/Header'
@@ -27,18 +27,45 @@ function App() {
 
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0)
 
-  const currentQuestion = sampleQuestions[currentQuestionIndex]
-
+  
   const [answers, setAnswers] = useState<Record<number, string>>({})
-
+  
   const [quizResult, setQuizResult] = useState<QuizResult | null>(null)
+  
+  const [questions, setQuestions] = useState<Question[]>([])
+  const currentQuestion = questions[currentQuestionIndex]
 
-  function handleGenerateQuiz() {
-    console.log(quizConfig)
-    setQuizResult(null)
-    setAnswers({})
-    setCurrentQuestionIndex(0)
-    setScreen('quiz')
+  const [isLoading, setIsLoading] = useState(false)
+
+  const [error, setError] = useState('')
+
+  async function handleGenerateQuiz() {
+    if (isLoading) return
+
+    setIsLoading(true)
+    setError('')
+
+    try {
+      const response = await generateQuiz(quizConfig)
+
+      setQuestions(response.questions)
+      setQuizResult(null)
+      setAnswers({})
+      setCurrentQuestionIndex(0)
+      setScreen('quiz')
+
+    } catch (error) {
+      console.error(error)
+
+      setError(
+        error instanceof Error
+          ? error.message
+          : 'Something went wrong. Please try again.'
+      )
+
+    } finally {
+      setIsLoading(false)
+    }
   }
 
   function handleSubmitQuiz() {
@@ -53,7 +80,7 @@ function App() {
   }
 
   function handleNextQuestion() {
-    if (currentQuestionIndex < sampleQuestions.length - 1) {
+    if (currentQuestionIndex < questions.length - 1) {
       setCurrentQuestionIndex((prev) => prev + 1)
     }
   }
@@ -78,7 +105,7 @@ function App() {
     let earnedMarks = 0
     let totalMarks = 0
 
-    const objectiveQuestions = sampleQuestions.filter(
+    const objectiveQuestions = questions.filter(
       (question) => question.type !== 'descriptive'
     )
 
@@ -122,16 +149,18 @@ function App() {
           onGenerate={handleGenerateQuiz}
           quizConfig={quizConfig}
           setQuizConfig={setQuizConfig}
+          isLoading={isLoading}
+          error={error}
         />
       )}
 
-      {screen === 'quiz' && (
+      {screen === 'quiz' && currentQuestion && (
       <>
         {currentQuestion.type === 'mcq' && (
           <MCQQuestion
             question={currentQuestion}
             currentQuestionIndex={currentQuestionIndex}
-            totalQuestions={sampleQuestions.length}
+            totalQuestions={questions.length}
             selectedAnswer={answers[currentQuestion.id] ?? ''}
             onAnswerChange={handleAnswerChange}
           />
@@ -141,7 +170,7 @@ function App() {
           <TrueFalseQuestion
             question={currentQuestion}
             currentQuestionIndex={currentQuestionIndex}
-            totalQuestions={sampleQuestions.length}
+            totalQuestions={questions.length}
             selectedAnswer={answers[currentQuestion.id] ?? ''}
             onAnswerChange={handleAnswerChange}
           />
@@ -151,7 +180,7 @@ function App() {
           <DescriptiveQuestion
             question={currentQuestion}
             currentQuestionIndex={currentQuestionIndex}
-            totalQuestions={sampleQuestions.length}
+            totalQuestions={questions.length}
             selectedAnswer={answers[currentQuestion.id] ?? ''}
             onAnswerChange={handleAnswerChange}
           />
@@ -162,7 +191,7 @@ function App() {
           onPrevious={handlePreviousQuestion}
           onSubmit={handleSubmitQuiz}
           currentQuestionIndex={currentQuestionIndex}
-          totalQuestions={sampleQuestions.length}
+          totalQuestions={questions.length}
         />
       </>
     )}
@@ -174,7 +203,7 @@ function App() {
             onRestart={handleRestartQuiz}
           />
           <AnswerReview
-            questions={sampleQuestions}
+            questions={questions}
             answers={answers}
           />
         </>

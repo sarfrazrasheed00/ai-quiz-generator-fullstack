@@ -12,8 +12,8 @@ export type Question = {
   id: number
   type: QuestionType
   question: string
-  options?: string[]
-  correctAnswer?: string
+  options?: string[] | null
+  correctAnswer?: string | null
   explanation: string
   marks: number
 }
@@ -34,4 +34,8 @@ export type QuizResult = {
   earnedMarks: number
   totalMarks: number
   percentage: number
+}
+
+export type QuizResponse = {
+  questions: Question[]
 }
