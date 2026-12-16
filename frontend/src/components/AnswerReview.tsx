@@ -1,11 +1,12 @@
-import type { Question } from '../types/quiz'
+import type { Question, EvaluationResponse } from '../types/quiz'
 
 type AnswerReviewProps = {
   questions: Question[]
   answers: Record<number, string>
+  evaluations: Record<number, EvaluationResponse>
 }
 
-function AnswerReview({ questions, answers }: AnswerReviewProps) {
+function AnswerReview({ questions, answers, evaluations }: AnswerReviewProps) {
   return (
     <section className="answer-review">
 
@@ -19,6 +20,8 @@ function AnswerReview({ questions, answers }: AnswerReviewProps) {
         const isDescriptive = question.type === 'descriptive'
         const isCorrect = isAnswered &&
           userAnswer === question.correctAnswer
+
+        const evaluation = evaluations[question.id]
 
         return (
           <div className="review-card" key={question.id}>
@@ -37,7 +40,11 @@ function AnswerReview({ questions, answers }: AnswerReviewProps) {
               {!isAnswered ? (
                 <span className="status-unanswered">Unanswered</span>
               ) : isDescriptive ? (
-                <span className="status-marks">Pending Evaluation</span>
+                <span className="status-marks">
+                  {evaluation
+                    ? `${evaluation.earnedMarks} / ${question.marks} Marks`
+                    : 'Pending Evaluation'}
+                </span>
               ) : isCorrect ? (
                 <span className="status-correct">Correct</span>
               ) : (
@@ -66,8 +73,23 @@ function AnswerReview({ questions, answers }: AnswerReviewProps) {
 
               <p>{question.explanation}</p>
 
-              {isDescriptive && isAnswered && (
-                <p>AI evaluation is not available yet.</p>
+              {isDescriptive && evaluation && (
+                <>
+                  <h4>AI Feedback</h4>
+                  <p>{evaluation.feedback}</p>
+
+                  {evaluation.suggestions.length > 0 && (
+                    <>
+                      <h4>Improvement Suggestions</h4>
+
+                      <ul className="evaluation-suggestions">
+                        {evaluation.suggestions.map((suggestion, index) => (
+                          <li key={index}>{suggestion}</li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+                </>
               )}
             </div>
 

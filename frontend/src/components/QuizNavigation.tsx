@@ -4,6 +4,7 @@ type QuizNavigationProps = {
   onSubmit: () => void
   currentQuestionIndex: number
   totalQuestions: number
+  isEvaluating: boolean
 }
 
 function QuizNavigation({
@@ -11,7 +12,8 @@ function QuizNavigation({
   onPrevious,
   onSubmit,
   currentQuestionIndex,
-  totalQuestions
+  totalQuestions,
+  isEvaluating
 }: QuizNavigationProps) {
 
   const isFirstQuestion = currentQuestionIndex === 0
@@ -24,7 +26,7 @@ function QuizNavigation({
         type="button"
         className="previous-btn"
         onClick={onPrevious}
-        disabled={isFirstQuestion}
+        disabled={isFirstQuestion || isEvaluating}
       >
         Previous
       </button>
@@ -36,6 +38,7 @@ function QuizNavigation({
             type="button"
             className="next-btn"
             onClick={onNext}
+            disabled={isEvaluating}
           >
             Next
           </button>
@@ -46,8 +49,13 @@ function QuizNavigation({
             type="button"
             className="submit-btn"
             onClick={onSubmit}
+            disabled={isEvaluating}
           >
-            Submit Quiz
+            {isEvaluating && (
+              <span className="loading-spinner"></span>
+            )}
+
+            {isEvaluating ? 'Evaluating Answers...' : 'Submit Quiz'}
           </button>
         )}
 

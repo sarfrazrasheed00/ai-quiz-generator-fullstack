@@ -23,17 +23,17 @@ function QuizResults({ result, onRestart }: QuizResultsProps) {
 
         <div className="stat-card">
           <h3>{result.totalQuestions}</h3>
-          <p>Total Objective Questions</p>
+          <p>Total Questions</p>
         </div>
 
         <div className="stat-card correct-stat">
           <h3>{result.correctAnswers}</h3>
-          <p>Correct Answers</p>
+          <p>Correct Objective Answers</p>
         </div>
 
         <div className="stat-card incorrect-stat">
           <h3>{result.incorrectAnswers}</h3>
-          <p>Incorrect Answers</p>
+          <p>Incorrect Objective Answers</p>
         </div>
 
         <div className="stat-card">
@@ -51,6 +51,20 @@ function QuizResults({ result, onRestart }: QuizResultsProps) {
           <p>Total Marks</p>
         </div>
 
+        <div className="stat-card">
+          <h3>
+            {result.objectiveMarks} / {result.objectiveTotalMarks}
+          </h3>
+          <p>Objective Marks</p>
+        </div>
+
+        <div className="stat-card">
+          <h3>
+            {result.descriptiveMarks} / {result.descriptiveTotalMarks}
+          </h3>
+          <p>Descriptive Marks</p>
+        </div>
+
       </div>
 
       <div className="results-feedback">
@@ -58,15 +72,13 @@ function QuizResults({ result, onRestart }: QuizResultsProps) {
 
         <p>
           {result.totalMarks === 0
-            ? 'No objective questions were evaluated.'
+            ? 'No questions were evaluated.'
             : result.percentage >= 80
               ? 'Excellent work! You have a strong understanding of the topic.'
               : result.percentage >= 50
                 ? 'Good effort! Keep practicing to improve your knowledge.'
                 : 'Keep learning and practicing to improve your score.'}
         </p>
-
-        <p>Descriptive answers are not included in this score yet.</p>
       </div>
 
       <button

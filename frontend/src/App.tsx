@@ -1,5 +1,11 @@
-import type { QuizConfig, QuizResult, Question } from './types/quiz'
-import { generateQuiz } from './services/api'
+import type {
+  QuizConfig,
+  QuizResult,
+  Question,
+  EvaluationResponse
+} from './types/quiz'
+
+import { generateQuiz, evaluateAnswer } from './services/api'
 
 import { useState } from 'react'
 import Header from './components/Header'
@@ -39,6 +45,12 @@ function App() {
 
   const [error, setError] = useState('')
 
+  const [evaluations, setEvaluations] = useState<
+    Record<number, EvaluationResponse>
+  >({})
+
+  const [isEvaluating, setIsEvaluating] = useState(false)
+
   async function handleGenerateQuiz() {
     if (isLoading) return
 
@@ -51,6 +63,7 @@ function App() {
       setQuestions(response.questions)
       setQuizResult(null)
       setAnswers({})
+      setEvaluations({})
       setCurrentQuestionIndex(0)
       setScreen('quiz')
 
@@ -68,12 +81,54 @@ function App() {
     }
   }
 
-  function handleSubmitQuiz() {
-    const result = calculateScore()
+  async function handleSubmitQuiz() {
+      if (isEvaluating) return
 
-    setQuizResult(result)
-    setScreen('results')
-  }
+      setIsEvaluating(true)
+
+      try {
+        const descriptiveQuestions = questions.filter(
+          (question) => question.type === 'descriptive'
+        )
+
+        const evaluationResults: Record<number, EvaluationResponse> = {}
+
+        for (const question of descriptiveQuestions) {
+          const userAnswer = answers[question.id]?.trim() ?? ''
+
+          if (!userAnswer) continue
+
+          const response = await evaluateAnswer({
+            questionId: question.id,
+            question: question.question,
+            referenceAnswer: question.explanation,
+            userAnswer: userAnswer,
+            maxMarks: question.marks
+          })
+
+          evaluationResults[question.id] = response
+        }
+
+        setEvaluations(evaluationResults)
+
+        const result = calculateScore(evaluationResults)
+
+        setQuizResult(result)
+        setScreen('results')
+
+      } catch (error) {
+        console.error(error)
+
+        alert(
+          error instanceof Error
+            ? error.message
+            : 'Failed to evaluate answers'
+        )
+
+      } finally {
+        setIsEvaluating(false)
+      }
+    }
 
   function handleRestartQuiz() {
     setScreen('settings')
@@ -92,53 +147,80 @@ function App() {
   }
 
   function handleAnswerChange(questionId: number, answer: string) {
+    if (isEvaluating) return
+
     setAnswers((prev) => ({
       ...prev,
       [questionId]: answer
     }))
   }
 
-  function calculateScore(): QuizResult {
-    let correctAnswers = 0
-    let incorrectAnswers = 0
-    let unansweredQuestions = 0
-    let earnedMarks = 0
-    let totalMarks = 0
+  function calculateScore(
+  evaluationResults: Record<number, EvaluationResponse>
+): QuizResult {
 
-    const objectiveQuestions = questions.filter(
-      (question) => question.type !== 'descriptive'
-    )
+  let correctAnswers = 0
+  let incorrectAnswers = 0
+  let unansweredQuestions = 0
 
-    objectiveQuestions.forEach((question) => {
-      totalMarks += question.marks
+  let objectiveMarks = 0
+  let objectiveTotalMarks = 0
 
-      const userAnswer = answers[question.id]
+  let descriptiveMarks = 0
+  let descriptiveTotalMarks = 0
+
+  questions.forEach((question) => {
+
+    const userAnswer = answers[question.id]?.trim() ?? ''
+
+    if (question.type === 'descriptive') {
+
+      descriptiveTotalMarks += question.marks
 
       if (!userAnswer) {
         unansweredQuestions++
-      } else if (userAnswer === question.correctAnswer) {
+      } else {
+        const evaluation = evaluationResults[question.id]
+
+        descriptiveMarks += evaluation?.earnedMarks ?? 0
+      }
+
+    } else {
+
+      objectiveTotalMarks += question.marks
+
+      if (!userAnswer) {
+        unansweredQuestions++
+      } else if (answers[question.id] === question.correctAnswer) {
         correctAnswers++
-        earnedMarks += question.marks
+        objectiveMarks += question.marks
       } else {
         incorrectAnswers++
       }
-    })
 
-    const percentage =
-      totalMarks > 0 ? (earnedMarks / totalMarks) * 100 : 0
-
-    return {
-      totalQuestions: objectiveQuestions.length,
-      correctAnswers,
-      incorrectAnswers,
-      unansweredQuestions,
-      earnedMarks,
-      totalMarks,
-      percentage
     }
-  }
+  })
 
-  console.log(quizResult)
+  const earnedMarks = objectiveMarks + descriptiveMarks
+  const totalMarks = objectiveTotalMarks + descriptiveTotalMarks
+
+  const percentage =
+    totalMarks > 0 ? (earnedMarks / totalMarks) * 100 : 0
+
+  return {
+    totalQuestions: questions.length,
+    correctAnswers,
+    incorrectAnswers,
+    unansweredQuestions,
+    earnedMarks,
+    totalMarks,
+    percentage,
+    objectiveMarks,
+    objectiveTotalMarks,
+    descriptiveMarks,
+    descriptiveTotalMarks
+  }
+}
 
   return (
     <div className="app">
@@ -192,6 +274,7 @@ function App() {
           onSubmit={handleSubmitQuiz}
           currentQuestionIndex={currentQuestionIndex}
           totalQuestions={questions.length}
+          isEvaluating={isEvaluating}
         />
       </>
     )}
@@ -205,6 +288,7 @@ function App() {
           <AnswerReview
             questions={questions}
             answers={answers}
+            evaluations={evaluations}
           />
         </>
       )}

@@ -611,3 +611,28 @@ button, input, select, textarea {
   font-size: 13px;
   line-height: 1.6;
 }
+
+.submit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* AI Evaluation Suggestions */
+.evaluation-suggestions {
+  padding-left: 20px;
+  margin-top: 8px;
+}
+
+.evaluation-suggestions li {
+  font-size: 14px;
+  color: #475569;
+  line-height: 1.7;
+  margin-bottom: 6px;
+}

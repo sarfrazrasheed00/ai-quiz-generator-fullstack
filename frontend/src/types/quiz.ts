@@ -34,8 +34,27 @@ export type QuizResult = {
   earnedMarks: number
   totalMarks: number
   percentage: number
+  objectiveMarks: number
+  objectiveTotalMarks: number
+  descriptiveMarks: number
+  descriptiveTotalMarks: number
 }
 
 export type QuizResponse = {
   questions: Question[]
+}
+
+export type EvaluationRequest = {
+  questionId: number
+  question: string
+  referenceAnswer: string
+  userAnswer: string
+  maxMarks: number
+}
+
+export type EvaluationResponse = {
+  questionId: number
+  earnedMarks: number
+  feedback: string
+  suggestions: string[]
 }

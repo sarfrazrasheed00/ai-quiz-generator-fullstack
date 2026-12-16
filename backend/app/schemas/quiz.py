@@ -53,3 +53,17 @@ class Question(BaseModel):
 
 class QuizResponse(BaseModel):
     questions: list[Question]
+
+class EvaluationRequest(BaseModel):
+    questionId: int
+    question: str = Field(min_length=1)
+    referenceAnswer: str = Field(min_length=1)
+    userAnswer: str = Field(min_length=1)
+    maxMarks: int = Field(ge=1)
+
+
+class EvaluationResponse(BaseModel):
+    questionId: int
+    earnedMarks: float = Field(ge=0)
+    feedback: str
+    suggestions: list[str]

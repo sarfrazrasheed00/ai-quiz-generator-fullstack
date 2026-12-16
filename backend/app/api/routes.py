@@ -4,8 +4,15 @@ from fastapi import APIRouter, HTTPException
 from groq import APIConnectionError, APIStatusError, RateLimitError
 from pydantic import ValidationError
 from app.services.groq_service import generate_json_response, generate_response
-from app.schemas.quiz import QuizRequest, QuizResponse
 from app.prompts.quiz_prompt import build_quiz_prompt
+from app.prompts.evaluation_prompt import build_evaluation_prompt
+
+from app.schemas.quiz import (
+    QuizRequest,
+    QuizResponse,
+    EvaluationRequest,
+    EvaluationResponse
+)
 
 
 router = APIRouter()
@@ -72,4 +79,50 @@ def generate_quiz(request: QuizRequest):
         raise HTTPException(
             status_code=502,
             detail="AI generated an invalid quiz. Please try again."
+        )
+
+@router.post("/evaluate-answer", response_model=EvaluationResponse)
+def evaluate_answer(request: EvaluationRequest):
+
+    try:
+        prompt = build_evaluation_prompt(request)
+
+        response = generate_json_response(prompt)
+
+        evaluation_data = json.loads(response)
+
+        evaluation = EvaluationResponse.model_validate(
+            evaluation_data
+        )
+
+        if evaluation.questionId != request.questionId:
+            raise ValueError("Incorrect question ID")
+
+        if evaluation.earnedMarks > request.maxMarks:
+            raise ValueError("Earned marks exceed maximum marks")
+
+        return evaluation
+
+    except RateLimitError:
+        raise HTTPException(
+            status_code=429,
+            detail="AI rate limit exceeded. Please try again later."
+        )
+
+    except APIConnectionError:
+        raise HTTPException(
+            status_code=503,
+            detail="Unable to connect to the AI service."
+        )
+
+    except APIStatusError:
+        raise HTTPException(
+            status_code=502,
+            detail="AI service returned an error."
+        )
+
+    except (ValidationError, ValueError):
+        raise HTTPException(
+            status_code=502,
+            detail="AI generated an invalid evaluation. Please try again."
         )
