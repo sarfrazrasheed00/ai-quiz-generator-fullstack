@@ -5,7 +5,7 @@ import type {
   EvaluationResponse
 } from '../types/quiz'
 
-const API_BASE_URL = 'https://ai-quiz-generator-backend-six.vercel.app'
+const API_BASE_URL = 'https://ai-quiz-generator-backend-six.vercel.app/api'
 
 export async function generateQuiz(
   config: QuizConfig
