@@ -9,7 +9,7 @@ app = FastAPI(title=settings.APP_NAME)
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173, https://ai-quiz-generator-fullstack.vercel.app/"],
+    allow_origins=["http://localhost:5173, https://ai-quiz-generator-fullstack.vercel.app"],
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
